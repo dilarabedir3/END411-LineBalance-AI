@@ -1,0 +1,10 @@
+pulp==2.9.0
+google-genai
+pandas
+numpy
+matplotlib
+networkx
+openpyxl
+streamlit>=1.46,<2
+python-dotenv
+ipykernel
