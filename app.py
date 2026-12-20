@@ -498,24 +498,12 @@ if page=="Genel bakış":
             cards([("İş sayısı",len(a["sureler"])),("Toplam iş süresi",fmt(sum(a["sureler"].values()),u())),("Kayıtlı takt",fmt(a.get("takt"),u()))])
         kalite_paneli()
     else:
-        st.subheader("Montaj hattı dengeleme")
-        st.write("Ders örneğini tek tıklamayla çöz veya kendi hat verilerini yükle.")
-        if st.button("Piezo örneğini çöz ve sonuçları göster",type="primary",use_container_width=True,key="quick_piezo"):
-            with st.spinner("Örnek hat yükleniyor ve SALBP-1 çözülüyor..."):
-                loaded=m.arac_piezo_yukle()
-                if loaded.get("durum")=="tamam":
-                    reset_panels()
-                    S.mesajlar=[]
-                    S.takt_pending=None
-                    r=m.arac_takt_ile_dengele(0,10)
-                    panel_set("balance",r)
-                    if r.get("durum")=="tamam":
-                        S.lb_current_page="Sonuçlar ve grafikler"
-                        st.rerun()
-                    else: show_status(r)
-                else: show_status(loaded)
-        st.caption("13 iş ve 16 saniye kayıtlı takt ile istasyon sayısı minimize edilir.")
-        nav_button("Kendi hattımı seç veya yükle","Hat verileri",key="quick_data")
+        empty_state(
+            "Henüz montaj hattı yüklenmedi",
+            "Hazır hat seç, Excel dosyası yükle veya asistan üzerinden yeni hat tanımla.",
+            "Hat verileri",
+            "Hat verilerine git"
+        )
 
 if page=="Hat verileri":
     left,right=st.columns([3,2],vertical_alignment="top")
