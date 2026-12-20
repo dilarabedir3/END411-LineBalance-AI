@@ -72,3 +72,28 @@
 .lb-empty{padding:42px 18px;color:var(--lb-muted);text-align:center}.lb-empty strong{display:block;font-size:19px;font-weight:650;color:var(--lb-text);margin-bottom:8px}
 [data-testid="stDeployButton"],#MainMenu,footer{display:none!important}
 [data-testid="stAppViewContainer"],[data-testid="stSidebar"],[data-testid="stMain"]{font-family:Inter,"Segoe UI",Arial,sans-serif}
+/* Asistan ayarları renk düzeltmesi */
+[data-testid="stSidebar"] [data-testid="stExpander"],
+[data-testid="stSidebar"] [data-testid="stExpander"] details,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    background-color: #303A48 !important;
+    color: #F4F6F8 !important;
+    border-color: #526070 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:focus {
+    background-color: #3D4858 !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] p,
+[data-testid="stSidebar"] [data-testid="stExpander"] label {
+    color: #DCE2E8 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] input,
+[data-testid="stSidebar"] [data-testid="stExpander"] [data-baseweb="input"] {
+    background-color: #161B22 !important;
+    color: #FFFFFF !important;
+}
